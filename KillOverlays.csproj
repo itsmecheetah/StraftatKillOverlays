@@ -3,7 +3,8 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
     <AssemblyName>KillOverlays</AssemblyName>
-    <Product>io.github.itsmecheetah.killoverlays</Product>
+    <Product>KillOverlays</Product>
+		<BepInExPluginGuid>itsmecheetah.straftat.killoverlays</BepInExPluginGuid>
     <Version>1.0.0</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <LangVersion>latest</LangVersion>
@@ -24,7 +25,8 @@
 
 	<ItemGroup>
 		<Reference Include="ComputerysModdingUtilities" HintPath="lib/ComputerysModdingUtilities.dll" />
-		<Reference Include="Assembly-CSharp" HintPath="lib/Assembly-CSharp" />
+		<Reference Include="Assembly-CSharp" HintPath="lib/Assembly-CSharp.dll" />
+		<Reference Include="Fishnet.Runtime" HintPath="lib/Fishnet.Runtime.dll" />
 	</ItemGroup>
   
   <ItemGroup Condition="'$(TargetFramework.TrimEnd(`0123456789`))' == 'net'">
