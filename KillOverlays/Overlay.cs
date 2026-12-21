@@ -30,7 +30,7 @@ public static class Overlay
 				return;
 			}	
 
-			if (player is not null)
+			if (player != null)
 			{
 				player.Stop();
 				Object.Destroy(player);
@@ -47,16 +47,22 @@ public static class Overlay
 
 		public static void Play()
 		{
-			KillOverlays.Plugin.Logger.LogInfo($"playing {url}");
-			if (player is not null)
+			if (player != null)
+			{
+				player.Stop();
+				KillOverlays.Plugin.Logger.LogInfo($"playing {url}");
 				player.Play();
+			}
 			else 
 			{
 				KillOverlays.Plugin.Logger.LogInfo($"player is null. resetting.");
 				Reset();
 
-				KillOverlays.Plugin.Logger.LogInfo($"ok, now we're playing again");
-				player.Play();
+				if (player != null)
+				{
+					KillOverlays.Plugin.Logger.LogInfo($"ok, now we're playing again");
+					player.Play();
+				}
 			}
 		}
 
