@@ -12,16 +12,35 @@ public class Plugin : BaseUnityPlugin
 {
 		internal static Plugin Instance;
     internal static new ManualLogSource Logger;
-        
+       
     private void Awake()
     {
 				Instance = this;
-        // Plugin startup logic
+
         Logger = base.Logger;
-        Logger.LogInfo($"Plugin {MyPluginInfo.PLUGIN_GUID} is loaded!");
+        Logger.LogInfo($"hola");
 
 				Configs.Bind(Config);
+				Configs.singleKillFilename.SettingChanged += (_, _) => {
+					if (TryPatchKills())
+						Overlay.Reset(); 
+				};
 
-				Harmony.CreateAndPatchAll(typeof(KillPatch));
+				TryPatchKills();
     }
+
+		private bool TryPatchKills()
+		{
+			if (Overlay.ResolveUrl())
+			{
+				Harmony.CreateAndPatchAll(typeof(KillPatch));
+				Logger.LogInfo($"{Overlay.url} exists, patching");
+				return true;
+			}
+			else
+			{
+				Logger.LogWarning($"{Overlay.url} does not exist. KillOverlays is disabled until the file path is corrected");
+				return false;
+			}
+		}
 }
