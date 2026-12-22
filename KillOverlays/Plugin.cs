@@ -29,11 +29,4 @@ public class Plugin : BaseUnityPlugin
 				Overlay.Reset();
 				Harmony.CreateAndPatchAll(typeof(KillPatch));
     }
-
-		private void OnGUI()
-		{
-			var player = Overlay.player;
-			if (player != null && player.isPlaying && player.texture != null)
-				GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), player.texture);
-		}
 }
