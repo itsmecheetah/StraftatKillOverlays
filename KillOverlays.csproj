@@ -27,6 +27,7 @@
 		<Reference Include="ComputerysModdingUtilities" HintPath="lib/ComputerysModdingUtilities.dll" />
 		<Reference Include="Assembly-CSharp" HintPath="lib/Assembly-CSharp.dll" />
 		<Reference Include="Fishnet.Runtime" HintPath="lib/Fishnet.Runtime.dll" />
+		<Reference Include="UnityEngine.IMGUIModule" HintPath="lib/UnityEngine.IMGUIModule.dll" />
 	</ItemGroup>
   
   <ItemGroup Condition="'$(TargetFramework.TrimEnd(`0123456789`))' == 'net'">
