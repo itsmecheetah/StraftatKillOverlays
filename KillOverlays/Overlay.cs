@@ -5,8 +5,8 @@ using BepInEx;
 
 public static class Overlay
 {
+		internal static GameObject host;
 		internal static FirstPersonController controller;
-		internal static Camera camera;
 		internal static VideoPlayer player;
 		internal static string url;
 
@@ -36,8 +36,10 @@ public static class Overlay
 				Object.Destroy(player);
 			}
 
-			camera = controller.playerCamera;
-			player = camera.gameObject.AddComponent<VideoPlayer>();
+			host = new GameObject("KillOverlayPlayer");
+			Object.DontDestroyOnLoad(host);
+
+			player = host.AddComponent<VideoPlayer>();
 			player.errorReceived += (_, msg) => KillOverlays.Plugin.Logger.LogError($"Video player: {msg}");
 			player.prepareCompleted += vp => KillOverlays.Plugin.Logger.LogInfo($"prepared {url} ({vp.width}x{vp.height})");	
 			
@@ -52,6 +54,7 @@ public static class Overlay
 			if (player != null)
 			{
 				KillOverlays.Plugin.Logger.LogInfo($"playing {url}");
+				player.targetCamera = controller.playerCamera;
 				player.Play();
 			}
 			else 
@@ -62,6 +65,7 @@ public static class Overlay
 				if (player != null)
 				{
 					KillOverlays.Plugin.Logger.LogInfo($"ok, now we're playing again");
+					player.targetCamera = controller.playerCamera;
 					player.Play();
 				}
 			}
