@@ -27,6 +27,7 @@ public static class Overlay
 
 			host = new GameObject("KillOverlayPlayer");
 			Object.DontDestroyOnLoad(host);
+			host.AddComponent<OverlayRenderer>();
 
 			player = host.AddComponent<VideoPlayer>();
 			player.errorReceived += (_, msg) => KillOverlays.Plugin.Logger.LogError($"Video player: {msg}");
@@ -66,4 +67,24 @@ public static class Overlay
 			else
 				return false;
 		}
+}
+
+public class OverlayRenderer : MonoBehaviour
+{
+	private bool logged;
+
+	private void OnGUI()
+	{
+		var player = Overlay.player;
+		if (player == null || !player.isPlaying || player.texture == null) return;
+
+		if (!logged)
+		{
+			KillOverlays.Plugin.Logger.LogInfo("drawing");
+			logged = true;
+		}
+
+		GUI.depth = -1000;
+		GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), player.texture);
+	}
 }
