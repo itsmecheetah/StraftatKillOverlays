@@ -5,7 +5,7 @@
     <AssemblyName>KillOverlays</AssemblyName>
     <Product>KillOverlays</Product>
 		<BepInExPluginGuid>itsmecheetah.straftat.killoverlays</BepInExPluginGuid>
-    <Version>1.0.0</Version>
+    <Version>0.0.0</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <LangVersion>latest</LangVersion>
     <RestoreAdditionalProjectSources>
