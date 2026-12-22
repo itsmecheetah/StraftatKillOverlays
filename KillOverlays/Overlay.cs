@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.Video;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using BepInEx;
 
 public static class Overlay
@@ -12,11 +13,7 @@ public static class Overlay
 
 		public static void Reset()
 		{	
-			if (!ResolveUrl())
-			{
-				KillOverlays.Plugin.Logger.LogWarning($"{url} does not exist");
-				return;
-			} 
+			ResolveUrl();
 
 			if (player != null)
 			{
@@ -59,13 +56,27 @@ public static class Overlay
 			}
 		}
 
-		public static bool ResolveUrl()
+		public static void ResolveUrl()
 		{
+			if (KillOverlays.Configs.singleKillFilename.Value == "")
+			{
+				KillOverlays.Plugin.Logger.LogInfo("No override provided. Using built-in overlays");
+				url = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), "fallback_1k.webm");
+				return;
+			}
+
 			url = Path.Combine(Paths.ConfigPath, "itsmecheetah.straftat.killoverlays", KillOverlays.Configs.singleKillFilename.Value);
 			if (File.Exists(url))
-				return true;
+			{
+				KillOverlays.Plugin.Logger.LogInfo($"Using override: {url}");
+				return;
+			}
 			else
-				return false;
+			{
+				KillOverlays.Plugin.Logger.LogWarning($"Provided override {url} does not exist; falling back to built-in overlays");
+				url = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), "fallback_1k.webm");
+				return;
+			}
 		}
 }
 

@@ -23,8 +23,7 @@ public class Plugin : BaseUnityPlugin
 
 				Configs.Bind(Config);
 				Configs.singleKillFilename.SettingChanged += (_, _) => {
-					if (Overlay.ResolveUrl())
-						Overlay.Reset(); 
+					Overlay.Reset(); 
 				};
 
 				Overlay.Reset();
