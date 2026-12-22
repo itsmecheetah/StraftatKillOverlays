@@ -41,6 +41,8 @@ public static class Overlay
 			player.errorReceived += (_, msg) => KillOverlays.Plugin.Logger.LogError($"Video player: {msg}");
 			player.prepareCompleted += vp => KillOverlays.Plugin.Logger.LogInfo($"prepared {url} ({vp.width}x{vp.height})");	
 			
+			player.playOnAwake = false;
+			player.renderMode = VideoRenderMode.CameraNearPlane;
 			player.url = url;
 			player.Prepare();
 		}
@@ -49,7 +51,6 @@ public static class Overlay
 		{
 			if (player != null)
 			{
-				player.Stop();
 				KillOverlays.Plugin.Logger.LogInfo($"playing {url}");
 				player.Play();
 			}

@@ -22,25 +22,10 @@ public class Plugin : BaseUnityPlugin
 
 				Configs.Bind(Config);
 				Configs.singleKillFilename.SettingChanged += (_, _) => {
-					if (TryPatchKills())
+					if (Overlay.ResolveUrl())
 						Overlay.Reset(); 
 				};
 
-				TryPatchKills();
-    }
-
-		private bool TryPatchKills()
-		{
-			if (Overlay.ResolveUrl())
-			{
 				Harmony.CreateAndPatchAll(typeof(KillPatch));
-				Logger.LogInfo($"{Overlay.url} exists, patching");
-				return true;
-			}
-			else
-			{
-				Logger.LogWarning($"{Overlay.url} does not exist. KillOverlays is disabled until the file path is corrected");
-				return false;
-			}
-		}
+    }
 }
